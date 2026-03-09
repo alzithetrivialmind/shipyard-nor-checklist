@@ -6,11 +6,12 @@ A Role-Based Access Control Progressive Web App (PWA) for managing ship inspecti
 
 This application streamlines the inspection process at Palma Progress Shipyard. It provides dedicated dashboards for different roles involved in the ship docking and inspection lifecycle, replacing physical paperwork with a digital, real-time tracking system.
 
-## 🏗️ Technology Stack (MVP)
+## 🏗️ Technology Stack
 
 *   **Frontend:** [React 19](https://react.dev/) + [Vite](https://vitejs.dev/)
 *   **Styling:** [Tailwind CSS v4](https://tailwindcss.com/)
 *   **State Management:** [Zustand](https://zustand-demo.pmnd.rs/) (with `persist` middleware for Local Storage simulation)
+*   **Backend & Auth:** [Supabase](https://supabase.com/) (Integration in progress)
 *   **Routing:** [React Router v7](https://reactrouter.com/)
 *   **PWA:** `vite-plugin-pwa` for offline capabilities and home-screen installation
 *   **PDF Generation:** `jsPDF` for generating Notice of Readiness documents
@@ -55,7 +56,7 @@ The system features three distinct user roles, each with specific permissions an
 
 1.  Clone the repository:
     ```bash
-    git clone https://github.com/your-username/nor-checklist.git
+    git clone https://github.com/alzithetrivialmind/shipyard-nor-checklist.git
     cd nor-checklist
     ```
 
@@ -64,19 +65,23 @@ The system features three distinct user roles, each with specific permissions an
     npm install
     ```
 
-3.  Start the development server:
+3.  Configure environment variables (if testing Supabase features):
+    *   Create a `.env` file in the root directory.
+    *   Add your Supabase URL and Anon Key.
+
+4.  Start the development server:
     ```bash
     npm run dev
     ```
 
-4.  Open your browser and navigate to `http://localhost:5173`.
+5.  Open your browser and navigate to `http://localhost:5173`.
 
 ## 🧪 Testing the MVP (Local Storage Mode)
 
-Since this MVP uses simulated data via Local Storage, you can test all roles immediately without a backend server. Use the following mock credentials (or browse the user list on the Login Page):
+While Supabase integration is ongoing, the app currently defaults to a Local Storage simulation mode to allow testing all roles instantly without a backend server. Use the following mock credentials (or browse the user list on the Login Page):
 
 *   **Admin:** `rizal@palma-shipyard.com`
 *   **Internal:** `andi@palma-shipyard.com`
 *   **External:** `james@oceanic-marine.com`
 
-*Note: Data will persist across page reloads until you clear your browser's Local Storage.*
+*Note: Data will persist across page reloads until you clear your browser's Local Storage. Password for all default users is `password`.*
